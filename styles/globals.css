@@ -1,0 +1,226 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+
+  /* Light, airy base */
+  --background: #ffffff;
+  --foreground: #1f2933; /* deep neutral text */
+
+  --card: #ffffff;
+  --card-foreground: #1f2933;
+
+  --popover: #ffffff;
+  --popover-foreground: #1f2933;
+
+  /* Brand-like primary: deep corporate blue */
+  --primary: #003366; /* Great Eagle–style navy blue */
+  --primary-foreground: #ffffff;
+
+  /* Secondary: soft light grey-blue */
+  --secondary: #f3f6f9;
+  --secondary-foreground: #1f2933;
+
+  /* Muted / neutral text and surfaces */
+  --muted: #edf1f5;
+  --muted-foreground: #6b7280;
+
+  /* Accent: subtle gold for highlights (buttons, links, small UI) */
+  --accent: #c9a14a;
+  --accent-foreground: #ffffff;
+
+  /* Destructive: refined corporate red */
+  --destructive: #c53030;
+  --destructive-foreground: #ffffff;
+
+  /* Borders / inputs: light cool grey */
+  --border: #dde3eb;
+  --input: transparent;
+  --input-background: #f5f7fa;
+  --switch-background: #cbd2e1;
+
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+
+  /* Ring / focus state: blue tint */
+  --ring: #3b82f6;
+
+  /* Chart colors tuned to corporate palette */
+  --chart-1: #003366;
+  --chart-2: #c9a14a;
+  --chart-3: #4b7bac;
+  --chart-4: #7f9cbf;
+  --chart-5: #9ca3af;
+
+  --radius: 0.625rem;
+
+  /* Sidebar in light mode: subtle grey panel with navy accents */
+  --sidebar: #f5f7fa;
+  --sidebar-foreground: #1f2933;
+  --sidebar-primary: #003366;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9edf3;
+  --sidebar-accent-foreground: #1f2933;
+  --sidebar-border: #dde3eb;
+  --sidebar-ring: #3b82f6;
+}
+
+.dark {
+  /* Dark mode derived from brand blue, still corporate and calm */
+  --background: #0b1220;
+  --foreground: #e5e7eb;
+
+  --card: #0f172a;
+  --card-foreground: #e5e7eb;
+
+  --popover: #0f172a;
+  --popover-foreground: #e5e7eb;
+
+  --primary: #c9a14a; /* gold stands out on dark */
+  --primary-foreground: #0b1220;
+
+  --secondary: #111827;
+  --secondary-foreground: #e5e7eb;
+
+  --muted: #111827;
+  --muted-foreground: #9ca3af;
+
+  --accent: #1f2937;
+  --accent-foreground: #e5e7eb;
+
+  --destructive: #f97373;
+  --destructive-foreground: #111827;
+
+  --border: #1f2937;
+  --input: #111827;
+
+  --ring: #3b82f6;
+
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+
+  --chart-1: #60a5fa;
+  --chart-2: #fbbf24;
+  --chart-3: #93c5fd;
+  --chart-4: #f59e0b;
+  --chart-5: #6b7280;
+
+  --sidebar: #0f172a;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #60a5fa;
+  --sidebar-primary-foreground: #0b1120;
+  --sidebar-accent: #111827;
+  --sidebar-accent-foreground: #e5e7eb;
+  --sidebar-border: #1f2937;
+  --sidebar-ring: #3b82f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(
+    --sidebar-primary-foreground
+  );
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(
+    --sidebar-accent-foreground
+  );
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Base typography aligned with corporate feel */
+@layer base {
+  :where(
+    :not(:has([class*=" text-"]), :not(:has([class^="text-"])))
+  ) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
